@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Triage &amp; Ward Router</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">+</div>
+    <div>
+      <h1>Emergency Triage &amp; Ward Router</h1>
+      <p>Live patient prioritisation and bed routing</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="chip" id="clock">T+00:00</span>
+    <span class="chip live" id="live"><i></i>Live</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- LEFT -->
+  <aside class="col">
+    <section class="card">
+      <h2>Register patient</h2>
+      <form id="reg-form" autocomplete="off">
+        <label>Full name
+          <input id="f-name" required maxlength="40" placeholder="e.g. Ali Raza">
+        </label>
+        <label>Age
+          <input id="f-age" type="number" min="0" max="120" value="30" required>
+        </label>
+        <label>Complaint / symptoms
+          <textarea id="f-complaint" rows="3" maxlength="300" placeholder="e.g. severe chest pain and difficulty breathing"></textarea>
+        </label>
+        <div id="suggest" class="suggest" aria-live="polite"></div>
+        <label class="check"><input id="f-inf" type="checkbox"> Known infectious case</label>
+        <div id="preview" class="preview muted">Type a complaint to see the triage preview.</div>
+        <button class="btn primary" type="submit">Triage &amp; route</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Simulation</h2>
+      <div class="btn-row">
+        <button class="btn" data-tick="10">+10 min</button>
+        <button class="btn" data-tick="30">+30 min</button>
+        <button class="btn" data-tick="60">+1 hour</button>
+      </div>
+      <label class="switch-row">
+        <input type="checkbox" id="auto"> <span>Auto-run (5 min every 2 s)</span>
+      </label>
+      <div class="btn-row">
+        <button class="btn" id="btn-undo">Undo last bed</button>
+        <button class="btn" id="btn-demo">Load demo</button>
+        <button class="btn danger" id="btn-reset">Reset</button>
+      </div>
+      <p class="hint">Tip: click a corridor on the map to close or reopen it.</p>
+    </section>
+  </aside>
+
+  <!-- CENTER -->
+  <section class="col wide">
+    <div class="kpis" id="kpis"></div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Hospital map</h2>
+        <div class="legend">
+          <span><i class="dot ok"></i>Free</span>
+          <span><i class="dot mid"></i>Busy</span>
+          <span><i class="dot full"></i>Full</span>
+          <span><i class="dash"></i>Closed corridor</span>
+        </div>
+      </div>
+      <div id="map" class="map"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Wards</h2>
+      <div id="wards" class="wards"></div>
+    </section>
+  </section>
+
+  <!-- RIGHT -->
+  <aside class="col">
+    <section class="card">
+      <div class="card-head"><h2>Waiting queue</h2><span class="muted" id="queue-count"></span></div>
+      <div id="queue"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Patients</h2><span class="muted">click a row to show its route</span></div>
+      <div id="patients" class="table-wrap"></div>
+    </section>
+    <section class="card">
+      <h2>Activity log</h2>
+      <ul id="log" class="log"></ul>
+    </section>
+  </aside>
+</main>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
